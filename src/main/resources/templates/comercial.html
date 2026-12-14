@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<title>Comerciales</title>
+</head>
+<body>
+	<main style="width: 95%; margin: 0 auto;">
+		<h1>Comerciales</h1>
+
+		<p>
+			<a th:href="@{/comerciales/crear}">Crear comercial</a>
+		</p>
+
+		<section th:if="${comercial != null}">
+			<h2 th:if="${comercial.id == 0}">Crear comercial</h2>
+			<h2 th:if="${comercial.id != 0}">Editar comercial</h2>
+
+			<form th:if="${comercial.id == 0}" th:action="@{/comerciales/crear}" th:object="${comercial}" method="post">
+				<label>Nombre <input type="text" th:field="*{nombre}" required></label><br>
+				<label>Primer apellido <input type="text" th:field="*{apellido1}" required></label><br>
+				<label>Segundo apellido <input type="text" th:field="*{apellido2}"></label><br>
+				<label>Comisión <input type="number" th:field="*{comision}" min="0" step="any" required></label><br>
+				<button type="submit">Crear</button>
+				<a th:href="@{/comerciales/}">Cancelar</a>
+			</form>
+
+			<form th:if="${comercial.id != 0}" th:action="@{/comerciales/editar/{id}(id=${comercial.id})}" th:object="${comercial}" method="post">
+				<label>Nombre <input type="text" th:field="*{nombre}" required></label><br>
+				<label>Primer apellido <input type="text" th:field="*{apellido1}" required></label><br>
+				<label>Segundo apellido <input type="text" th:field="*{apellido2}"></label><br>
+				<label>Comisión <input type="number" th:field="*{comision}" min="0" step="any" required></label><br>
+				<button type="submit">Guardar cambios</button>
+				<a th:href="@{/comerciales/}">Cancelar</a>
+			</form>
+		</section>
+
+		<section th:if="${comercialSeleccionado != null}">
+			<h2>Detalle del comercial</h2>
+			<p>Id: <span th:text="${comercialSeleccionado.id}"></span></p>
+			<p>Nombre: <span th:text="${comercialSeleccionado.nombre}"></span></p>
+			<p>Primer apellido: <span th:text="${comercialSeleccionado.apellido1}"></span></p>
+			<p>Segundo apellido: <span th:text="${comercialSeleccionado.apellido2}"></span></p>
+			<p>Comisión: <span th:text="${comercialSeleccionado.comision}"></span></p>
+		</section>
+
+		<table>
+			<thead>
+				<tr>
+					<th>Id</th>
+					<th>Nombre</th>
+					<th>Primer apellido</th>
+					<th>Segundo apellido</th>
+					<th>Comisión</th>
+					<th>Acciones</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr th:each="item : ${listaComerciales}">
+					<td th:text="${item.id}"></td>
+					<td th:text="${item.nombre}"></td>
+					<td th:text="${item.apellido1}"></td>
+					<td th:text="${item.apellido2}"></td>
+					<td th:text="${item.comision}"></td>
+					<td>
+						<a th:href="@{/comerciales/{id}(id=${item.id})}">Ver detalle</a>
+						<a th:href="@{/comerciales/editar/{id}(id=${item.id})}">Editar</a>
+						<form th:action="@{/comerciales/borrar/{id}(id=${item.id})}" method="post" style="display: inline;">
+							<button type="submit">Eliminar</button>
+						</form>
+					</td>
+				</tr>
+				<tr th:if="${#lists.isEmpty(listaComerciales)}">
+					<td colspan="6">No hay comerciales registrados.</td>
+				</tr>
+			</tbody>
+		</table>
+	</main>
+</body>
+</html>
