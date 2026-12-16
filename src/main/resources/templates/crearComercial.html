@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Crear Comercial</title>
+</head>
+<body>
+
+    <h1>Crear Comercial</h1>
+
+    <section th:if="${comercial != null}">
+        <h2 th:if="${comercial.id == 0}">Crear comercial</h2>
+
+        <form th:if="${comercial.id == 0}" th:action="@{/comerciales/crear}" th:object="${comercial}" method="post">
+            <label>Nombre <input type="text" th:field="*{nombre}" required></label><br>
+            <label>Primer apellido <input type="text" th:field="*{apellido1}" required></label><br>
+            <label>Segundo apellido <input type="text" th:field="*{apellido2}"></label><br>
+            <label>Comisión <input type="number" th:field="*{comision}" min="0" step="any" required></label><br>
+            <button type="submit">Crear</button>
+            <a th:href="@{/comerciales/}">Cancelar</a>
+        </form>
+
+    </section>
+</body>
+</html>

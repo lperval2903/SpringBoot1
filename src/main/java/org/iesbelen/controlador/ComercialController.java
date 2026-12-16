@@ -15,7 +15,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.server.ResponseStatusException;
 
 @Controller
-@RequestMapping("/comerciales")
+@RequestMapping({"/comerciales", "/comerciales/"})
 public class ComercialController {
 
 	private final ComercialService comercialService;
@@ -26,15 +26,15 @@ public class ComercialController {
 
 	@GetMapping({"", "/"})
 	public String listar(Model model) {
-		cargarLista(model);
+		List<Comercial> listaComerciales = comercialService.listAll();
+		model.addAttribute("listaComerciales", listaComerciales);
 		return "comercial";
 	}
 
 	@GetMapping("/crear")
 	public String crear(Model model) {
-		cargarLista(model);
-		model.addAttribute("comercial", new Comercial(0, "", "", "", 0));
-		return "comercial";
+		model.addAttribute("comercial", new Comercial());
+		return "crearComercial";
 	}
 
 	@PostMapping("/crear")
@@ -45,14 +45,12 @@ public class ComercialController {
 
 	@GetMapping("/{id}")
 	public String verDetalle(@PathVariable int id, Model model) {
-		cargarLista(model);
 		model.addAttribute("comercialSeleccionado", buscarComercial(id));
 		return "comercial";
 	}
 
 	@GetMapping("/editar/{id}")
 	public String editar(@PathVariable int id, Model model) {
-		cargarLista(model);
 		model.addAttribute("comercial", buscarComercial(id));
 		return "comercial";
 	}
@@ -68,11 +66,6 @@ public class ComercialController {
 	public String borrar(@PathVariable long id) {
 		comercialService.delete(id);
 		return "redirect:/comerciales/";
-	}
-
-	private void cargarLista(Model model) {
-		List<Comercial> listaComerciales = comercialService.listAll();
-		model.addAttribute("listaComerciales", listaComerciales);
 	}
 
 	private Comercial buscarComercial(int id) {

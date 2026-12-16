@@ -6,43 +6,10 @@
 </head>
 <body>
 	<main style="width: 95%; margin: 0 auto;">
+		<p><a th:href="@{/comerciales}">Ir a comerciales</a></p>
 		<h1>Clientes</h1>
+
 		<p><a th:href="@{/clientes/crear}">Crear cliente</a></p>
-
-		<section th:if="${cliente != null}">
-			<h2 th:if="${cliente.id == 0}">Crear cliente</h2>
-			<h2 th:if="${cliente.id != 0}">Editar cliente</h2>
-
-			<form th:if="${cliente.id == 0}" th:action="@{/clientes/crear}" th:object="${cliente}" method="post">
-				<label>Nombre <input type="text" th:field="*{nombre}" required></label><br>
-				<label>Primer apellido <input type="text" th:field="*{apellido1}" required></label><br>
-				<label>Segundo apellido <input type="text" th:field="*{apellido2}"></label><br>
-				<label>Ciudad <input type="text" th:field="*{ciudad}" required></label><br>
-				<label>Categoría <input type="number" th:field="*{categoria}" required></label><br>
-				<button type="submit">Crear</button>
-				<a th:href="@{/clientes/}">Cancelar</a>
-			</form>
-
-			<form th:if="${cliente.id != 0}" th:action="@{/clientes/editar/{id}(id=${cliente.id})}" th:object="${cliente}" method="post">
-				<label>Nombre <input type="text" th:field="*{nombre}" required></label><br>
-				<label>Primer apellido <input type="text" th:field="*{apellido1}" required></label><br>
-				<label>Segundo apellido <input type="text" th:field="*{apellido2}"></label><br>
-				<label>Ciudad <input type="text" th:field="*{ciudad}" required></label><br>
-				<label>Categoría <input type="number" th:field="*{categoria}" required></label><br>
-				<button type="submit">Guardar cambios</button>
-				<a th:href="@{/clientes/}">Cancelar</a>
-			</form>
-		</section>
-
-		<section th:if="${clienteSeleccionado != null}">
-			<h2>Detalle del cliente</h2>
-			<p>Id: <span th:text="${clienteSeleccionado.id}"></span></p>
-			<p>Nombre: <span th:text="${clienteSeleccionado.nombre}"></span></p>
-			<p>Primer apellido: <span th:text="${clienteSeleccionado.apellido1}"></span></p>
-			<p>Segundo apellido: <span th:text="${clienteSeleccionado.apellido2}"></span></p>
-			<p>Ciudad: <span th:text="${clienteSeleccionado.ciudad}"></span></p>
-			<p>Categoría: <span th:text="${clienteSeleccionado.categoria}"></span></p>
-		</section>
 
 		<table>
 			<thead>

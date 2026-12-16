@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Detalle Cliente</title>
+</head>
+<body>
+    <p><a th:href="@{/clientes}">Volver a la lista de clientes</a></p>
+    <section th:if="${clienteSeleccionado != null}">
+        <h2>Detalle del cliente</h2>
+        <p>Id: <span th:text="${clienteSeleccionado.id}"></span></p>
+        <p>Nombre: <span th:text="${clienteSeleccionado.nombre}"></span></p>
+        <p>Primer apellido: <span th:text="${clienteSeleccionado.apellido1}"></span></p>
+        <p>Segundo apellido: <span th:text="${clienteSeleccionado.apellido2}"></span></p>
+        <p>Ciudad: <span th:text="${clienteSeleccionado.ciudad}"></span></p>
+        <p>Categoría: <span th:text="${clienteSeleccionado.categoria}"></span></p>
+    </section>
+</body>
+</html>

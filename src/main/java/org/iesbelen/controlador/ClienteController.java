@@ -29,15 +29,16 @@ public class ClienteController {
 	
 	@GetMapping({"", "/"})
 	public String listar(Model model) {
-		cargarLista(model);
+		List<Cliente> listaClientes = clienteService.listAll();
+		model.addAttribute("listaClientes", listaClientes);
+
 		return "clientes";
 	}
 
-	@GetMapping("/crear")
+	@GetMapping({"/crear", "/crear/"})
 	public String crear(Model model) {
-		cargarLista(model);
-		model.addAttribute("cliente", new Cliente(0, "", "", "", "", 0));
-		return "clientes";
+		model.addAttribute("cliente", new Cliente());
+		return "crearCliente";
 	}
 
 	@PostMapping("/crear")
@@ -48,16 +49,14 @@ public class ClienteController {
 
 	@GetMapping("/{id}")
 	public String verDetalle(@PathVariable long id, Model model) {
-		cargarLista(model);
 		model.addAttribute("clienteSeleccionado", buscarCliente(id));
-		return "clientes";
+		return "detalleCliente";
 	}
 
 	@GetMapping("/editar/{id}")
 	public String editar(@PathVariable long id, Model model) {
-		cargarLista(model);
 		model.addAttribute("cliente", buscarCliente(id));
-		return "clientes";
+		return "editarCliente";
 	}
 
 	@PostMapping("/editar/{id}")
@@ -71,11 +70,6 @@ public class ClienteController {
 	public String borrar(@PathVariable long id) {
 		clienteService.delete(id);
 		return "redirect:/clientes/";
-	}
-
-	private void cargarLista(Model model) {
-		List<Cliente> listaClientes = clienteService.listAll();
-		model.addAttribute("listaClientes", listaClientes);
 	}
 
 	private Cliente buscarCliente(long id) {
