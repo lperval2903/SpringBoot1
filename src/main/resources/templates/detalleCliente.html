@@ -5,7 +5,6 @@
     <title>Detalle Cliente</title>
 </head>
 <body>
-    <p><a th:href="@{/clientes}">Volver a la lista de clientes</a></p>
     <section th:if="${clienteSeleccionado != null}">
         <h2>Detalle del cliente</h2>
         <p>Id: <span th:text="${clienteSeleccionado.id}"></span></p>
@@ -15,5 +14,7 @@
         <p>Ciudad: <span th:text="${clienteSeleccionado.ciudad}"></span></p>
         <p>Categoría: <span th:text="${clienteSeleccionado.categoria}"></span></p>
     </section>
+
+    <p><a th:href="@{/clientes}">Volver a la lista de clientes</a></p>
 </body>
 </html>

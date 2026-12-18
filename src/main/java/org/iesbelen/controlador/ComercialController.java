@@ -46,13 +46,14 @@ public class ComercialController {
 	@GetMapping("/{id}")
 	public String verDetalle(@PathVariable int id, Model model) {
 		model.addAttribute("comercialSeleccionado", buscarComercial(id));
-		return "comercial";
+		model.addAttribute("listaPedidos", comercialService.listPedidos(id));
+		return "detalleComercial";
 	}
 
 	@GetMapping("/editar/{id}")
 	public String editar(@PathVariable int id, Model model) {
 		model.addAttribute("comercial", buscarComercial(id));
-		return "comercial";
+		return "editarComercial";
 	}
 
 	@PostMapping("/editar/{id}")

@@ -5,6 +5,17 @@
     <title>Editar Comercial</title>
 </head>
 <body>
+<section th:if="${comercial != null}">
+    <h1>Editar Comercial</h1>
+    <form th:if="${comercial.id != 0}" th:action="@{/comercial/editar/{id}(id=${comercial.id})}" th:object="${comercial}" method="post">
+        <label>Nombre <input type="text" th:field="*{nombre}" required></label><br>
+        <label>Primer apellido <input type="text" th:field="*{apellido1}" required></label><br>
+        <label>Segundo apellido <input type="text" th:field="*{apellido2}"></label><br>
+        <label>Comisión <input type="number" th:field="*{comision}" required></label><br>
+        <button type="submit">Guardar cambios</button>
+        <a th:href="@{/comercial/}">Cancelar</a>
+    </form>
 
+</section>
 </body>
 </html>

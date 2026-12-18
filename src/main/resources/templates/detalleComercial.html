@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Detalle Comercial</title>
+</head>
+<body>
+    <main style="width: 95%; margin: 0 auto;">
+        <section th:if="${comercialSeleccionado != null}">
+            <h2>Detalle del comercial</h2>
+            <p>Id: <span th:text="${comercialSeleccionado.id}"></span></p>
+            <p>Nombre: <span th:text="${comercialSeleccionado.nombre}"></span></p>
+            <p>Primer apellido: <span th:text="${comercialSeleccionado.apellido1}"></span></p>
+            <p>Segundo apellido: <span th:text="${comercialSeleccionado.apellido2}"></span></p>
+            <p>Comisión: <span th:text="${comercialSeleccionado.comision}"></span></p>
+        </section>
+
+        <section>
+            <h1>Pedidos</h1>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Id</th>
+                        <th>Fecha</th>
+                        <th>Total</th>
+                        <th>Cliente</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="pedido : ${listaPedidos}">
+                        <td th:text="${pedido.id}"></td>
+                        <td th:text="${pedido.fecha}"></td>
+                        <td th:text="${pedido.total}"></td>
+                        <td>
+                            <a th:href="@{/clientes/{id}(id=${pedido.clienteId})}"
+                               th:text="${pedido.nombreCliente}"
+                               target="_blank" rel="noopener">Ver cliente</a>
+                        </td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(listaPedidos)}">
+                        <td colspan="4">No hay pedidos para este comercial.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <p><a th:href="@{/comerciales/}">Volver a la lista de comerciales</a></p>
+    </main>
+</body>
+</html>

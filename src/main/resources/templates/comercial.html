@@ -12,15 +12,6 @@
 
 		<p><a th:href="@{/comerciales/crear}">Crear nuevo comercial</a></p>
 
-		<section th:if="${comercialSeleccionado != null}">
-			<h2>Detalle del comercial</h2>
-			<p>Id: <span th:text="${comercialSeleccionado.id}"></span></p>
-			<p>Nombre: <span th:text="${comercialSeleccionado.nombre}"></span></p>
-			<p>Primer apellido: <span th:text="${comercialSeleccionado.apellido1}"></span></p>
-			<p>Segundo apellido: <span th:text="${comercialSeleccionado.apellido2}"></span></p>
-			<p>Comisión: <span th:text="${comercialSeleccionado.comision}"></span></p>
-		</section>
-
 		<table>
 			<thead>
 				<tr>
